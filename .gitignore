@@ -9,9 +9,8 @@ __pycache__/
 *.pyc
 
 # local logs / pids
-server.log
-server.err.log
-server.pid
+*.log
+*.pid
 
 # OS
 .DS_Store
