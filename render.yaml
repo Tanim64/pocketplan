@@ -1,0 +1,22 @@
+# Render Blueprint — one-click deploy of PocketPlan.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# In Render:  New +  ->  Blueprint  ->  pick this repo  ->  Apply.
+# Or:         New +  ->  Web Service -> Python -> Build: (empty) / Start: python app.py
+services:
+  - type: web
+    name: pocketplan
+    runtime: python
+    plan: free
+    region: singapore          # closest region to Bangladesh
+    buildCommand: "python -m py_compile app.py"
+    startCommand: "python app.py"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PP_NO_BROWSER     # there is no desktop browser on a server
+        value: "1"
+      - key: PP_TRUST_PROXY    # read the real client IP from X-Forwarded-For
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.7"

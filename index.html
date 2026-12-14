@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1f3a" />
+<title>পকেটপ্ল্যান — পারিবারিক বাজেট অ্যাসিস্ট্যান্ট</title>
+<meta name="description" content="মধ্যবিত্ত পরিবারের জন্য স্মার্ট বাজেট অ্যাসিস্ট্যান্ট — আজ কত খরচ করতে পারবেন, এক নজরে।" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🧺</text></svg>" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link hidden" id="skipLink" href="#main">মূল অংশে যান</a>
+
+<!-- ============ login / register ============ -->
+<div id="authScreen" class="auth" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="logo">🧺</span>
+      <span><strong>পকেটপ্ল্যান</strong><small>পারিবারিক বাজেট অ্যাসিস্ট্যান্ট</small></span>
+    </div>
+
+    <h1 id="authTitle">লগইন করুন</h1>
+    <p class="auth-sub" id="authSub">পরিবারের আর্থিক তথ্য সুরক্ষিত — পাসওয়ার্ড দিয়ে ঢুকুন।</p>
+
+    <form id="loginForm" class="auth-form" autocomplete="on" novalidate>
+      <label class="field-label" for="loginUser">ব্যবহারকারীর নাম</label>
+      <input id="loginUser" class="auth-input" type="text" name="username" autocomplete="username"
+             spellcheck="false" autocapitalize="none" maxlength="32" required />
+
+      <label class="field-label" for="loginPass">পাসওয়ার্ড</label>
+      <div class="pass-wrap">
+        <input id="loginPass" class="auth-input" type="password" name="password"
+               autocomplete="current-password" maxlength="128" required />
+        <button type="button" class="pass-toggle" data-toggle-pass="loginPass"
+                aria-label="পাসওয়ার্ড দেখুন">👁</button>
+      </div>
+
+      <p id="loginError" class="auth-error hidden" role="alert"></p>
+      <button class="btn btn-primary auth-submit" id="loginBtn" type="submit">লগইন</button>
+    </form>
+
+    <form id="registerForm" class="auth-form hidden" autocomplete="off" novalidate>
+      <label class="field-label" for="regName">পরিবারের নাম</label>
+      <input id="regName" class="auth-input" type="text" maxlength="40" placeholder="যেমন: রহমান পরিবার" />
+
+      <label class="field-label" for="regUser">ব্যবহারকারীর নাম</label>
+      <input id="regUser" class="auth-input" type="text" maxlength="32" placeholder="ইংরেজি অক্ষর/সংখ্যা"
+             spellcheck="false" autocapitalize="none" />
+      <p class="auth-hint">৩–৩২ অক্ষর — A-Z, 0-9, . _ @ -</p>
+
+      <label class="field-label" for="regPass">পাসওয়ার্ড</label>
+      <div class="pass-wrap">
+        <input id="regPass" class="auth-input" type="password" maxlength="128" autocomplete="new-password" />
+        <button type="button" class="pass-toggle" data-toggle-pass="regPass"
+                aria-label="পাসওয়ার্ড দেখুন">👁</button>
+      </div>
+      <div class="strength"><div class="strength-fill" id="strengthFill"></div></div>
+      <p class="auth-hint" id="strengthText">অন্তত ৮ অক্ষর, একটি অক্ষর ও একটি সংখ্যা</p>
+
+      <label class="field-label" for="regPass2">পাসওয়ার্ড আবার</label>
+      <input id="regPass2" class="auth-input" type="password" maxlength="128" autocomplete="new-password" />
+
+      <p id="regError" class="auth-error hidden" role="alert"></p>
+      <button class="btn btn-primary auth-submit" id="regBtn" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+    </form>
+
+    <div class="auth-foot">
+      <button class="link" id="switchToRegister" type="button">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+      <button class="link hidden" id="switchToLogin" type="button">‹ লগইনে ফিরে যান</button>
+    </div>
+
+    <button class="auth-demo hidden" id="demoHint" type="button">
+      <b>ডেমো অ্যাকাউন্ট</b> — <code>family</code> / <code>Demo@2026</code> <span>চাপলে বসে যাবে</span>
+    </button>
+
+    <p class="auth-note">🔒 পাসওয়ার্ড scrypt-hash, সেশন HttpOnly + SameSite কুকি, ১২ ঘণ্টায় মেয়াদ, বারবার ভুল হলে অস্থায়ী লক।</p>
+  </div>
+</div>
+
+<div class="app hidden" id="appShell">
+  <aside class="sidebar" aria-label="পাশের মেনু">
+    <div class="sidebar-brand">
+      <span class="logo">🧺</span>
+      <span>
+        <strong>পকেটপ্ল্যান</strong>
+        <small>Family Budget</small>
+      </span>
+    </div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <p class="sidebar-foot" id="sidebarFoot"></p>
+  </aside>
+
+  <div class="shell">
+    <header class="appbar">
+      <div class="brand">
+        <span class="logo">🧺</span>
+        <span class="brand-text">
+          <strong id="householdName">পকেটপ্ল্যান</strong>
+          <small id="brandSub">স্মার্ট ফ্যামিলি বাজেট</small>
+        </span>
+      </div>
+      <div class="appbar-right">
+        <div class="month-nav">
+          <button id="prevMonth" class="icon-btn" type="button" aria-label="আগের মাস">‹</button>
+          <span id="monthChip" class="month-chip">—</span>
+          <button id="nextMonth" class="icon-btn" type="button" aria-label="পরের মাস">›</button>
+        </div>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="থিম বদলান">🌙</button>
+        <button id="userChip" class="user-chip" type="button" aria-label="অ্যাকাউন্ট ও নিরাপত্তা">
+          <span id="userInitial" aria-hidden="true">?</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div id="bootError" class="hidden" role="alert"></div>
+      <section id="screen-dashboard" class="screen" aria-label="ড্যাশবোর্ড"></section>
+      <section id="screen-transactions" class="screen hidden" aria-label="সব খরচ"></section>
+      <section id="screen-budgets" class="screen hidden" aria-label="বাজেট"></section>
+      <section id="screen-family" class="screen hidden" aria-label="পরিবার"></section>
+      <section id="screen-insights" class="screen hidden" aria-label="ইনসাইট"></section>
+      <section id="screen-reports" class="screen hidden" aria-label="রিপোর্ট"></section>
+      <section id="screen-settings" class="screen hidden" aria-label="সেটিংস"></section>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar hidden" id="tabbar" aria-label="প্রধান মেনু"></nav>
+
+<!-- ============ expense sheet ============ -->
+<div id="overlay" class="overlay hidden"></div>
+<div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <h3 id="sheetTitle">খরচ যোগ করুন</h3>
+    <button id="sheetClose" class="icon-btn" type="button" aria-label="বন্ধ করুন">✕</button>
+  </div>
+
+  <label class="field-label" for="amountInput">কত টাকা?</label>
+  <div class="amount-display">
+    <span class="taka">৳</span>
+    <input id="amountInput" type="text" inputmode="decimal" placeholder="0" autocomplete="off" />
+  </div>
+  <div class="chips" id="sheetAmountChips"></div>
+
+  <label class="field-label" id="catLabel">কীসের খরচ?</label>
+  <div class="cat-grid" id="sheetCatGrid" role="group" aria-labelledby="catLabel"></div>
+
+  <div class="row-2">
+    <div>
+      <label class="field-label" for="memberSelect">কে খরচ করলো?</label>
+      <select id="memberSelect"></select>
+    </div>
+    <div>
+      <label class="field-label" for="methodSelect">কীভাবে দিলেন?</label>
+      <select id="methodSelect"></select>
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div>
+      <label class="field-label" for="dateInput">তারিখ</label>
+      <input id="dateInput" class="text-input" type="date" />
+    </div>
+    <div>
+      <label class="field-label" for="noteInput">নোট (ঐচ্ছিক)</label>
+      <input id="noteInput" class="text-input" type="text" maxlength="120" placeholder="যেমন: রিকশায় বাজার" autocomplete="off" />
+    </div>
+  </div>
+
+  <div id="roundupHint" class="roundup-hint hidden"></div>
+  <p id="sheetError" class="form-error hidden" role="alert"></p>
+
+  <div class="sheet-actions">
+    <button id="deleteBtn" class="btn btn-danger hidden" type="button">মুছুন</button>
+    <button id="saveBtn" class="btn btn-primary grow" type="button">সেভ করুন</button>
+  </div>
+</div>
+
+<dialog id="confirmDialog" class="confirm">
+  <h3 id="confirmTitle">নিশ্চিত?</h3>
+  <p id="confirmText"></p>
+  <div class="confirm-actions">
+    <button class="btn btn-ghost" id="confirmCancel" type="button">বাতিল</button>
+    <button class="btn btn-danger" id="confirmOk" type="button">হ্যাঁ</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.git
+.gitignore
+.vscode/
+__pycache__/
+*.pyc
+data/
+data_test/
+*.db
+*.db-journal
+*.log

@@ -1,0 +1,20 @@
+{
+  "name": "পকেটপ্ল্যান — Family Budget Planner",
+  "short_name": "পকেটপ্ল্যান",
+  "description": "বাংলাদেশের মধ্যবিত্ত পরিবারের জন্য স্মার্ট বাজেট অ্যাসিস্ট্যান্ট — আজ কত খরচ করতে পারবেন, এক নজরে।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#0b1f3a",
+  "lang": "bn",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
