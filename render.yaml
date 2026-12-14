@@ -12,7 +12,6 @@ services:
     buildCommand: "python -m py_compile app.py"
     startCommand: "python app.py"
     healthCheckPath: /api/health
-    autoDeploy: true
     envVars:
       - key: PP_NO_BROWSER     # there is no desktop browser on a server
         value: "1"
