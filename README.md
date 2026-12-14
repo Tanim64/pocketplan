@@ -7,6 +7,9 @@ last month's totals.
 Built for the *Family Budget Planner* hackathon brief: a real working app with a
 persistent database, a real backend, and no mock numbers.
 
+> 🌐 **Deploying to a live URL?** Follow [DEPLOY.md](./DEPLOY.md) — a step-by-step
+> Bengali guide (GitHub upload → Render free plan → QR code for judges).
+
 ---
 
 ## 1. Quick start (2 minutes)
@@ -153,13 +156,37 @@ hack/
 ├── sw.js                  # offline shell cache
 ├── icon.svg
 ├── start.bat              # double-click launcher (Windows)
+├── push-to-github.bat     # one-click upload of the code to GitHub
+├── render.yaml            # Render Blueprint (free one-click deploy)
+├── Dockerfile             # for Hugging Face Spaces / Koyeb / Fly.io / VPS
+├── Procfile               # `web: python app.py` (Heroku-style hosts)
+├── requirements.txt       # "stdlib only" marker so hosts detect Python
+├── DEPLOY.md              # step-by-step Bengali deployment guide
 ├── tests/selfcheck.py     # end-to-end API self-check
 └── data/pocketplan.db     # created at runtime (gitignored)
 ```
 
 ---
 
-## 7. Testing
+## 7. Deployment
+
+See **[DEPLOY.md](./DEPLOY.md)** for the full walk-through. The short version:
+
+1. `push-to-github.bat` → paste an empty GitHub repo URL → code is pushed.
+2. [render.com](https://render.com) → **New +** → **Blueprint** → pick the repo → **Apply**.
+3. Render reads `render.yaml` and gives you `https://your-app.onrender.com`.
+4. Scan the URL as a QR code on your slide — judges open it on their phones.
+
+| Environment variable | Purpose |
+|---|---|
+| `PORT` | Port to listen on (the host supplies it) |
+| `PP_NO_BROWSER=1` | Never try to open a desktop browser |
+| `PP_TRUST_PROXY=1` | Take the client IP from `X-Forwarded-For` (keeps rate limiting honest) |
+| `PP_DATA_DIR` | Where the SQLite file lives (default `data/`) |
+
+---
+
+## 8. Testing
 
 ```bash
 python tests/selfcheck.py
@@ -175,7 +202,7 @@ ranges, CSV shape, budget-over-income rejection, month navigation, demo reset, a
 
 ---
 
-## 8. Authentication & security notes
+## 9. Authentication & security notes
 
 Everything runs **locally** — no cloud, no bank credentials, no third-party APIs.
 Synthetic demo data only; no real personal data.
@@ -199,7 +226,7 @@ Synthetic demo data only; no real personal data.
 
 ---
 
-## 9. Known limitations (honest list)
+## 10. Known limitations (honest list)
 
 * Single-household data with one login per family account (up to 5 accounts). There is no per-member login, no email reset, and no multi-device sync — deliberate scope for a 3-hour build.
 * Recurring bills are posted through an explicit confirmation tap rather than a background job, so nothing is ever auto-charged silently.
