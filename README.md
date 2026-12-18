@@ -232,3 +232,16 @@ Synthetic demo data only; no real personal data.
 * Recurring bills are posted through an explicit confirmation tap rather than a background job, so nothing is ever auto-charged silently.
 * The month-end projection is an *estimate* from day-to-day (variable) spending; rent-style lump sums are deliberately excluded from the pace calculation, and the UI labels it as an estimate.
 * Currency is BDT only.
+
+## 11. Team Members
+
+This project was developed collaboratively by:
+
+| Name | Role | GitHub |
+|------|------|--------|
+| Md.Tanim Tahashin Nishan | Developer | Tanim64 |
+| Shakibul Islam | Developer | shakibul50 |
+| Md.ashraful shah | Developer | md-ashraful-shah |
+
+We worked together to design, develop, and deploy PocketPlan.
+eta kon jaigai add korbo?
