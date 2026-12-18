@@ -18,7 +18,7 @@ persistent database, a real backend, and no mock numbers.
 
 ### Windows
 1. Double-click **`start.bat`**
-2. Your browser opens at `http://localhost:8000`
+2. Your browser opens at `(https://pocketplan-qwwo.onrender.com)`
 
 ### Any OS (terminal)
 ```bash
