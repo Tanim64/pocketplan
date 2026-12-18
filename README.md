@@ -239,9 +239,9 @@ This project was developed collaboratively by:
 
 | Name | Role | GitHub |
 |------|------|--------|
-| Md.Tanim Tahashin Nishan | Developer | Tanim64 |
-| Shakibul Islam | Developer | shakibul50 |
-| Md.ashraful shah | Developer | md-ashraful-shah |
+| Md.Tanim Tahashin Nishan | Programmer | Tanim64 |
+| Shakibul Islam | Programmer | shakibul50 |
+| Md.ashraful shah | Programmer | md-ashraful-shah |
 
 We worked together to design, develop, and deploy PocketPlan.
 eta kon jaigai add korbo?
